@@ -77,6 +77,12 @@ pipenv run python main.py add-project --title "Student Portal" --description "A 
 pipenv run python main.py list-projects
 ```
 
+### Edit a project
+
+```bash
+pipenv run python main.py edit-project --project-id 2 --title "Updated Portal" --description "Updated description" --due-date "2027-03-01"
+```
+
 ### Search projects by user
 
 ```bash
@@ -93,6 +99,12 @@ pipenv run python main.py add-task --title "Design Login Page" --project-id 2 --
 
 ```bash
 pipenv run python main.py list-tasks
+```
+
+### Edit a task
+
+```bash
+pipenv run python main.py edit-task --task-id 3 --title "Updated Task" --contributors 1
 ```
 
 ### Complete a task

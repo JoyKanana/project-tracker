@@ -1,9 +1,9 @@
 [
     {
         "id": 2,
-        "title": "Student Portal",
-        "description": "A portal for students",
-        "due_date": "2027-02-15",
+        "title": "Student Management Portal",
+        "description": "A platform for managing students",
+        "due_date": "2027-03-01",
         "user_id": 1,
         "tasks": [
             3
