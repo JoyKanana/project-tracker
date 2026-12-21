@@ -10,7 +10,6 @@ tracker = Tracker()
 
 
 def show_users():
-    """Display all registered users."""
     table = Table(title="Registered Users")
     table.add_column("ID", style="cyan")
     table.add_column("Name")
@@ -23,7 +22,6 @@ def show_users():
 
 
 def show_projects(user_id=None):
-    """Display all projects or projects belonging to one user."""
     table = Table(title="Projects")
     table.add_column("ID", style="cyan")
     table.add_column("Title")
@@ -45,7 +43,6 @@ def show_projects(user_id=None):
 
 
 def show_tasks(project_id=None):
-    """Display all tasks or tasks belonging to one project."""
     table = Table(title="Project Tasks")
     table.add_column("ID", style="cyan")
     table.add_column("Task")
@@ -67,7 +64,6 @@ def show_tasks(project_id=None):
 
 
 def main():
-    """Handle all command-line operations."""
     parser = argparse.ArgumentParser(
         description="Python Project Tracking System"
     )
@@ -89,6 +85,12 @@ def main():
     list_projects = commands.add_parser("list-projects")
     list_projects.add_argument("--user-id", type=int)
 
+    edit_project = commands.add_parser("edit-project")
+    edit_project.add_argument("--project-id", type=int, required=True)
+    edit_project.add_argument("--title")
+    edit_project.add_argument("--description")
+    edit_project.add_argument("--due-date")
+
     task = commands.add_parser("add-task")
     task.add_argument("--title", required=True)
     task.add_argument("--project-id", type=int, required=True)
@@ -96,6 +98,11 @@ def main():
 
     list_task = commands.add_parser("list-tasks")
     list_task.add_argument("--project-id", type=int)
+
+    edit_task = commands.add_parser("edit-task")
+    edit_task.add_argument("--task-id", type=int, required=True)
+    edit_task.add_argument("--title")
+    edit_task.add_argument("--contributors", type=int, nargs="*")
 
     complete = commands.add_parser("complete-task")
     complete.add_argument("--task-id", type=int, required=True)
@@ -112,26 +119,33 @@ def main():
 
         elif args.command == "add-project":
             result = tracker.add_project(
-                args.title,
-                args.description,
-                args.due_date,
-                args.user_id
+                args.title, args.description, args.due_date, args.user_id
             )
             console.print(f"[green]Project added: {result}[/green]")
 
         elif args.command == "list-projects":
             show_projects(args.user_id)
 
+        elif args.command == "edit-project":
+            result = tracker.edit_project(
+                args.project_id, args.title, args.description, args.due_date
+            )
+            console.print(f"[green]Project updated: {result}[/green]")
+
         elif args.command == "add-task":
             result = tracker.add_task(
-                args.title,
-                args.project_id,
-                args.contributors
+                args.title, args.project_id, args.contributors
             )
             console.print(f"[green]Task added: {result}[/green]")
 
         elif args.command == "list-tasks":
             show_tasks(args.project_id)
+
+        elif args.command == "edit-task":
+            result = tracker.edit_task(
+                args.task_id, args.title, args.contributors
+            )
+            console.print(f"[green]Task updated: {result}[/green]")
 
         elif args.command == "complete-task":
             result = tracker.complete_task(args.task_id)
@@ -145,3 +159,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

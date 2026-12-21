@@ -1,6 +1,5 @@
 
 import json
-import os
 
 from models.user import User
 from models.project import Project
@@ -88,7 +87,6 @@ class Tracker:
             task.status = item["status"]
             self.tasks.append(task)
 
-        # Continue IDs from the highest saved ID.
         from models.base import Base
         all_ids = [obj.id for obj in self.users + self.projects + self.tasks]
         Base._next_id = max(all_ids, default=0) + 1
@@ -123,6 +121,48 @@ class Tracker:
         task = Task(title, project_id, assigned_to)
         self.tasks.append(task)
         project.add_task(task.id)
+        self.save_data()
+        return task
+
+    def edit_project(self, project_id, title=None, description=None,
+                     due_date=None):
+        """Update an existing project."""
+        project = next(
+            (p for p in self.projects if p.id == project_id), None
+        )
+        if project is None:
+            raise ValueError("Project not found")
+
+        if title is not None:
+            if not title.strip():
+                raise ValueError("Project title cannot be empty")
+            project.title = title
+
+        if description is not None:
+            project.description = description
+
+        if due_date is not None:
+            project.due_date = due_date
+
+        self.save_data()
+        return project
+
+    def edit_task(self, task_id, title=None, assigned_to=None):
+        """Update an existing task."""
+        task = next(
+            (t for t in self.tasks if t.id == task_id), None
+        )
+        if task is None:
+            raise ValueError("Task not found")
+
+        if title is not None:
+            if not title.strip():
+                raise ValueError("Task title cannot be empty")
+            task.name = title
+
+        if assigned_to is not None:
+            task.assigned_to = assigned_to
+
         self.save_data()
         return task
 
