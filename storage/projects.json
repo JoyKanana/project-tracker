@@ -1,0 +1,12 @@
+[
+    {
+        "id": 2,
+        "title": "Student Portal",
+        "description": "A portal for students",
+        "due_date": "2027-02-15",
+        "user_id": 1,
+        "tasks": [
+            3
+        ]
+    }
+]
